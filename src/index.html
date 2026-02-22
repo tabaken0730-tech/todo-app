@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helix ToDo - シンプルかつ洗練された管理ツール</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="dark-theme">
+    <header>
+        <div class="header-content">
+            <h1 class="logo">Helix ToDo</h1>
+            <div id="connection-status" class="status-indicator"></div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 登録フォーム -->
+        <section id="form-section" class="card">
+            <form id="task-form">
+                <div class="form-group">
+                    <label for="task-title">項目名</label>
+                    <input type="text" id="task-title" placeholder="例: 打ち合わせ資料作成" required>
+                </div>
+
+                <div class="form-group">
+                    <label>区分</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="category" value="today" checked>
+                            <span class="radio-custom">当日</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="category" value="week">
+                            <span class="radio-custom">今週</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="category" value="month">
+                            <span class="radio-custom">今月</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>作業項目</label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="check-reply">
+                            <span class="checkbox-custom">要返信</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="check-process">
+                            <span class="checkbox-custom">工程入力</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="check-form">
+                            <span class="checkbox-custom">申込書送付</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="check-upload">
+                            <span class="checkbox-custom">データアップ</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <i data-lucide="plus"></i> 追加
+                </button>
+            </form>
+        </section>
+
+        <!-- タブナビゲーション -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" data-tab="today">当日 <span id="count-today" class="count">0</span></button>
+            <button class="tab-btn" data-tab="week">今週 <span id="count-week" class="count">0</span></button>
+            <button class="tab-btn" data-tab="month">今月 <span id="count-month" class="count">0</span></button>
+            <button class="tab-btn" data-tab="history">履歴 <span id="count-history" class="count">0</span></button>
+        </nav>
+
+        <!-- タスク表示エリア -->
+        <section id="list-section">
+            <div id="current-date-display" class="date-header"></div>
+            <div id="task-list" class="task-grid">
+                <!-- タスクがここに動的に追加される -->
+            </div>
+            <div id="empty-state" class="empty-state hidden">
+                <i data-lucide="inbox"></i>
+                <p>タスクはありません</p>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
